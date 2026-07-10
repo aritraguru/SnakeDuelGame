@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Snake Duel - Realtime P2P Multiplayer</title>
+    <meta name="description" content="A minimalist WebRTC-powered multiplayer snake game. Play instantly from separate devices by sharing a simple room code.">
+    
+    <!-- Google Fonts for Futuristic Cyberpunk look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PeerJS WebRTC Library -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+
+    <!-- LOBBY SCREEN -->
+    <div id="lobby-screen" class="glass-panel screen active">
+        <h1>Snake Duel</h1>
+        <p class="tagline">Instant WebRTC P2P Multiplayer</p>
+        
+        <div class="lobby-action-container">
+            <button id="btn-create" class="btn btn-primary">
+                Create Room
+            </button>
+        </div>
+        
+        <div class="divider">OR</div>
+        
+        <div class="input-group">
+            <input type="text" id="room-code-input" class="code-input" placeholder="Enter Room Code" maxlength="4" autocomplete="off" spellcheck="false">
+        </div>
+        
+        <div class="lobby-action-container">
+            <button id="btn-join" class="btn btn-secondary">
+                Join Room
+            </button>
+        </div>
+    </div>
+
+    <!-- WAITING SCREEN -->
+    <div id="waiting-screen" class="glass-panel screen">
+        <h1>Room Created</h1>
+        <p class="tagline">Share this code with your friend to play</p>
+        
+        <div class="room-code-display" id="waiting-room-code">----</div>
+        
+        <div class="spinner-text">Waiting for Player 2...</div>
+        
+        <button class="btn btn-secondary" style="margin-top: 30px;" onclick="window.gameAudio.playClick(); window.network.leaveRoom();">
+            Cancel
+        </button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="screen">
+        <!-- Scoreboard -->
+        <div class="scoreboard">
+            <div class="player-score score-p1">
+                <span class="score-lbl">Player 1 (Green)</span>
+                <span class="score-val" id="score-p1-val">0</span>
+            </div>
+            
+            <div class="timer-container">
+                <span class="score-lbl">Time Left</span>
+                <span class="timer-val" id="timer-val">01:00</span>
+            </div>
+            
+            <div class="player-score score-p2">
+                <span class="score-lbl">Player 2 (Blue)</span>
+                <span class="score-val" id="score-p2-val">0</span>
+            </div>
+        </div>
+
+        <!-- Canvas Board Wrapper -->
+        <div class="game-wrapper">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- Countdown Overlay -->
+            <div id="countdown-overlay" class="countdown-overlay">
+                <div id="countdown-text" class="countdown-text">3</div>
+            </div>
+        </div>
+
+        <!-- Mobile Touch Gamepad -->
+        <div class="mobile-controls">
+            <div class="gamepad">
+                <button class="gamepad-btn btn-up" id="btn-up">↑</button>
+                <button class="gamepad-btn btn-left" id="btn-left">←</button>
+                <div class="gamepad-btn btn-center"></div>
+                <button class="gamepad-btn btn-right" id="btn-right">→</button>
+                <button class="gamepad-btn btn-down" id="btn-down">↓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="results-screen" class="glass-panel screen results-card">
+        <h1>Match Over</h1>
+        
+        <div id="results-title" class="winner-banner">Player 1 Wins!</div>
+        
+        <div class="result-scores">
+            <div class="player-score score-p1">
+                <span class="score-lbl">P1 Score</span>
+                <span class="result-val" id="results-p1-score">0</span>
+            </div>
+            <div class="result-divider">vs</div>
+            <div class="player-score score-p2">
+                <span class="score-lbl">P2 Score</span>
+                <span class="result-val" id="results-p2-score">0</span>
+            </div>
+        </div>
+        
+        <div id="replay-status" style="margin-bottom: 20px; font-weight: 600; color: var(--text-muted);"></div>
+
+        <div class="btn-row">
+            <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+            <button id="btn-leave" class="btn btn-secondary">Leave</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast">Notification Message</div>
+
+    <!-- Game Scripts -->
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+    <script src="network.js"></script>
+    <script src="ui.js"></script>
+
+</body>
+</html>
