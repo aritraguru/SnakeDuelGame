@@ -2,6 +2,20 @@
  * Snake Duel - P2P Network Synchronization using PeerJS
  */
 
+const PEER_OPTIONS = {
+    host: '0.peerjs.com',
+    port: 443,
+    secure: true,
+    path: '/',
+    config: {
+        iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'stun:stun2.l.google.com:19302' }
+        ]
+    }
+};
+
 class NetworkManager {
     constructor() {
         this.peer = null;
@@ -39,7 +53,7 @@ class NetworkManager {
         const peerId = `snake-duel-${this.roomCode}`;
 
         // Create Peer connection on default PeerJS cloud broker
-        this.peer = new Peer(peerId);
+        this.peer = new Peer(peerId, PEER_OPTIONS);
 
         this.peer.on('open', (id) => {
             console.log('Host Peer open with ID:', id);
@@ -80,7 +94,7 @@ class NetworkManager {
         this.roomCode = code.toUpperCase().trim();
         const hostPeerId = `snake-duel-${this.roomCode}`;
 
-        this.peer = new Peer();
+        this.peer = new Peer(PEER_OPTIONS);
 
         this.peer.on('open', (id) => {
             console.log('Client Peer open with ID:', id);
